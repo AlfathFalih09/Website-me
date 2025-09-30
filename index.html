@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hadiah Ulang Tahun Untuk Nafisahkuu</title>
+    <style>
+        /* --- Kode CSS Anda sebelumnya --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffb6c1, #ff69b4);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #8b0000;
+        }
+        
+        .container {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            padding: 30px;
+            max-width: 800px;
+            width: 90%;
+            text-align: center;
+            transition: all 0.5s ease;
+        }
+        
+        .page {
+            display: none;
+            animation: fadeIn 1s ease;
+        }
+        
+        .active {
+            display: block;
+        }
+        
+        h1 {
+            color: #d63384;
+            margin-bottom: 20px;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        h2 {
+            color: #c71585;
+            margin: 15px 0;
+            font-size: 1.8rem;
+        }
+        
+        p {
+            line-height: 1.6;
+            margin: 15px 0;
+            font-size: 1.1rem;
+        }
+        
+        .heart {
+            color: #ff1493;
+            font-size: 3rem;
+            margin: 10px;
+            animation: pulse 2s infinite;
+        }
+        
+        .password-container {
+            margin: 30px 0;
+        }
+        
+        input {
+            padding: 12px 20px;
+            border: 2px solid #ff69b4;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            width: 80%;
+            max-width: 300px;
+            margin: 10px 0;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+        
+        input:focus {
+            border-color: #d63384;
+            box-shadow: 0 0 10px rgba(255, 105, 180, 0.5);
+        }
+        
+        button {
+            background: linear-gradient(45deg, #ff69b4, #d63384);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 105, 180, 0.4);
+        }
+        
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .photo-frame {
+            width: 200px;
+            height: 200px;
+            border: 5px solid #ffb6c1;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .photo-frame:before {
+            content: "❤";
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            color: #ff1493;
+            font-size: 1.2rem;
+            z-index: 1;
+        }
+        
+        .video-container {
+            margin: 20px 0;
+        }
+        
+        video {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .message-container {
+            background: linear-gradient(45deg, #ffe4e9, #ffc0cb);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            text-align: left;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        .error-message {
+            color: #ff0000;
+            margin: 10px 0;
+            font-weight: bold;
+            display: none;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        .love-letter {
+            font-style: italic;
+            margin: 20px 0;
+            padding: 15px;
+            background-color: rgba(255, 182, 193, 0.2);
+            border-left: 4px solid #ff69b4;
+            border-radius: 5px;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .photo-frame {
+                width: 150px;
+                height: 150px;
+            }
+        }
+
+        /* --- Animasi Bunga Mawar --- */
+        .mawar-animasi {
+            position: fixed;
+            bottom: -150px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 300px;
+            opacity: 0;
+            animation: naikMawar 5s ease forwards;
+            animation-delay: 1s;
+            z-index: 1000;
+        }
+
+        @keyframes naikMawar {
+            0% {
+                bottom: -150px;
+                opacity: 0;
+            }
+            100% {
+                bottom: 410px;
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Halaman 1: Password -->
+        <div id="page1" class="page active">
+            <div class="heart">❤</div>
+            <h1>Happy Birthday Nafisah sayangkuu!</h1>
+            <p>Semoga ini bisa jadi salah satu hadiah spesial dari aku yaaa sayanggg.</p>
+            <p>Masukkin dong kata sandinya biar tambah bahagiaaa:</p>
+            
+            <div class="password-container">
+                <input type="password" id="password" placeholder="Masukkan kata sandi...">
+                <div class="error-message" id="errorMessage">Kata sandi salah! Coba lagi.</div>
+                <button onclick="checkPassword()">Bismillah dulu sebelum dibuka</button>
+            </div>
+            
+            <p><small>Hint: Hari Kebahagianmu</small></p>
+        </div>
+        
+        <!-- Halaman 2: Foto dan Video Kenangan -->
+        <div id="page2" class="page">
+            <div class="heart">❤</div>
+            <h1>Kado Ulang Tahun Dariku</h1>
+            <p>Semoga momen ini akan selamanya terjadi di hidup kita.</p>
+            
+            <div class="gallery">
+                <div class="photo-frame">
+                    <img src="Images/My love.jpg.jpg" alt="Picture In Kyokko Beach" style="width:100%;height:100%;object-fit:cover;">
+                </div>
+                <div class="photo-frame">
+                    <img src="Images/My love 2.jpg" alt="Picture In Photoboth" style="width:100%;height:100%;object-fit:cover;">
+                </div>
+                <div class="photo-frame">
+                    <img src="Images/My Love 3.jpg" alt="Picture with Elephant and Rabbit Funny" style="width:100%;height:100%;object-fit:cover;">
+                </div>
+            </div>
+            
+            <div class="video-container">
+                <h2>Maaf yaaa sayanggkuu Dihari H ulang tahunmu aku baru bisa kasih inii 🥹 </h2>
+                <video controls>
+                    <source src="Videos/Surprise.mp4" type="video/mp4">
+                    Browser Anda tidak mendukung pemutaran video.
+                </video>
+                <p><small>Noted: Jangan sedih yaaa sayangg, besok dibulan kelahiranmu kita tetep ketemu yaaa sayanggg</small></p>
+            </div>
+            
+            <div class="nav-buttons">
+                <button onclick="showPage(1)">Kembali</button>
+                <button onclick="showPage(3)">Lanjutkan</button>
+            </div>
+        </div>
+        
+        <!-- Halaman 3: Pesan Romantis -->
+        <div id="page3" class="page">
+            <div class="heart">❤</div>
+            <h1>Untukmu, Nafisah Sayangku</h1>
+            <p>Di hari ulang tahunmu yang spesial ini, aku ingin nyampein sesuatu yanggg</p>
+            
+            <div class="message-container">
+                <h2>Dear Falih mu</h2>
+                
+                <div class="love-letter">
+                    <p>Nafisah Sayangku,</p>
+                    <p>Selamat ulang tahun yaaa sayangkuu! Di hari spesialmu ini, Falih mau ucapin terima kasih atas semua kebahagiaan yang udah nafisah kasih dalam hidup falih.</p>
+                    <p>Setiap hari sama nafisah tu walaupun terhalang oleh jarak adalah kebahagiaan yang paling falih rasain. Semangat yang nafisah kasih, pap dari nafisah yang walaupun ga setiap hari falih liat hehe, trus ga lupa ucapan sayang, cinta, perhatian dari nafisah yang kadang buat hati kecil falih tu pengen nangis rasanya hehe.</p>
+                    <p>Falih bersyukur bisa berbagi cerita setiap hari sama orang seistimewa Nafisah. Terima kasih sudah jadi Nafisah yang luar biasa, terima kasih atas semua cinta ,kasih sayang, dan perhatian yang udah Nafisah kasih ke Falih.</p>
+                    <p>Di ulang tahun Nafisah ini, Falih harap semua impian dan harapan Nafisah terwujud. Semoga hidup Nafisah selalu dipenuhi kebahagiaan, kesehatan, dan keberhasilan Aamiin.</p>
+                    <p>Falih cinta Nafisah lebih dari kata-kata yang ngga bisa diucapin. Selamat ulang tahun, Nafisa Nisrina sayangku!</p>
+                    <p>Dengan penuh rasa cinta dan kasih sayang,<br>Falih mu</p>
+                </div>
+                
+                <p>"Terima kasih sudah menjadi bagian terindah dalam hidup Falih dan semoga kita bisa selalu bersama selamanya."</p>
+            </div>
+            
+            <div class="nav-buttons">
+                <button onclick="showPage(2)">Kembali</button>
+                <button onclick="showPage(4)">Lanjutkan</button> <!-- Arahkan ke halaman 4 -->
+            </div>
+        </div>
+
+        <!-- Halaman 4: Hadiah Bunga Mawar -->
+        <div id="page4" class="page">
+            <div class="heart">❤</div>
+            <h1>Hadiah Spesial Untuk Nafisahku</h1>
+            <p>Maaf ya sayangg aku blumm bisa ngasi bunga mawar buat kamu kemarin aku kasihnya lewat online dulu yaa sayangg, tapi tenang ajaa okeyy pasti besok aku kasih yang aslii, aku janji</p>
+            
+            <!-- Gambar bunga mawar dengan animasi -->
+            <img src="Images/mawar_merah.png" alt="Bunga Mawar Cantik" class="mawar-animasi" />
+            
+            <div class="nav-buttons">
+                <button onclick="showPage(3)">Kembali</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Fungsi untuk menampilkan halaman tertentu
+        function showPage(pageNumber) {
+            // Sembunyikan semua halaman
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Tampilkan halaman yang dipilih
+            document.getElementById('page' + pageNumber).classList.add('active');
+        }
+        
+        // Fungsi untuk memeriksa password
+        function checkPassword() {
+            const password = document.getElementById('password').value;
+            const errorMessage = document.getElementById('errorMessage');
+            
+            // Password yang diinginkan
+            const correctPassword = "04102004"; // Ganti dengan tanggal ulang tahun pacar Anda
+            
+            if (password === correctPassword) {
+                showPage(2);
+                errorMessage.style.display = 'none';
+            } else {
+                errorMessage.style.display = 'block';
+                document.getElementById('password').value = '';
+            }
+        }
+        
+        // Event listener untuk input password agar bisa tekan Enter
+        document.getElementById('password').addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                checkPassword();
+            }
+        });
+    </script>
+</body>
+</html>
